@@ -1,84 +1,123 @@
-# 🏛️ Government Scheme Chatbot
+# 🏛️ YOJANABOT - Government Scheme Chatbot
 
-An AI-powered Government Scheme Recommendation System that helps citizens discover government schemes based on their profile and queries.
+An AI-powered Government Scheme Recommendation Platform that helps citizens discover, understand, and verify Central and State Government schemes through personalized recommendations, semantic search, and conversational AI.
 
-The application combines **Semantic Search (FAISS)**, **Rule-Based Eligibility Checking**, and **Retrieval-Augmented Generation (RAG)** using **Groq LLM** to provide accurate, personalized, and multilingual responses.
+The application combines **FAISS Semantic Search**, **Rule-Based Eligibility Checking**, and **Retrieval-Augmented Generation (RAG)** using **Groq LLM** to provide accurate, multilingual, and context-aware responses.
 
----
-
-## 🚀 Features
-
-- 🔐 Secure JWT Authentication
-- 👤 User Profile Management
-- 🎯 Personalized Government Scheme Recommendations
-- ✅ Eligibility Checker
-- 🤖 AI Chat Assistant (RAG)
-- 🌍 Multilingual Support
-  - English
-  - Hindi
-  - Telugu
-  - Tamil
-- 🔍 Semantic Search using FAISS
-- 🌐 Automatic Web Search Fallback
-- 📂 Browse Schemes by Category
-- ⚡ Streaming AI Responses
-- 🧪 Automated Backend Testing
+> **Project Status:** Completed ✅
 
 ---
 
-## 🛠 Tech Stack
+# 🚀 Core Features
 
-### Frontend
+### 🤖 AI-Powered Chatbot
+- Conversational chatbot powered by **Groq LLM**
+- Uses **Retrieval-Augmented Generation (RAG)** for grounded responses
+- Supports real-time streaming responses with a typewriter effect
+
+### 🎯 Personalized Recommendations
+- Recommends government schemes based on the user's profile
+- Combines semantic search with eligibility rules
+- Filters schemes using:
+  - Age
+  - Gender
+  - State
+  - Occupation
+  - Income
+  - Category
+  - Disability
+  - Student/Farmer status
+
+### 🔍 Semantic Search
+- Uses **FAISS Vector Search**
+- Sentence Transformer embeddings
+- Returns the most relevant government schemes instead of keyword matching
+
+### ✅ Eligibility Checker
+Users can instantly check which schemes they are eligible for without creating an account.
+
+### 🌐 Web Search Fallback
+If no matching scheme exists in the local dataset:
+
+- Searches official **.gov.in** websites
+- Retrieves trusted government information
+- Summarizes results using Groq AI
+
+### 🌍 Multilingual Support
+
+Supports four languages:
+
+- English
+- Hindi
+- Telugu
+- Tamil
+
+### 📂 Browse by Category
+
+Explore schemes from categories such as:
+
+- Agriculture
+- Education
+- Health
+- Housing
+- Employment
+- Women Welfare
+- Social Security
+
+### 🔐 Secure Authentication
+
+- JWT Authentication
+- Password Hashing
+- Protected APIs
+- User Profile Management
+
+### ⚡ Smart Follow-up Conversation
+
+If no schemes are found:
+
+- Chatbot asks whether to search the web
+- Understands Yes/No responses
+- Continues the conversation naturally
+
+---
+
+# 🛠 Tech Stack
+
+## Frontend
+
 - Next.js 15
 - TypeScript
 - Tailwind CSS
 
-### Backend
-- FastAPI
-- SQLAlchemy
-- SQLite / PostgreSQL
+## Backend
 
-### AI & Search
-- Groq LLM
+- FastAPI
+- Python
+- SQLAlchemy
+- SQLite
+
+## AI & Machine Learning
+
+- Groq API
+- Llama 3.3 70B
 - FAISS
 - Sentence Transformers
+- Retrieval-Augmented Generation (RAG)
 
-### Authentication
+## Authentication
+
 - JWT
 - PBKDF2 Password Hashing
 
-### Testing
+## Testing
+
 - Pytest
 
 ---
 
-## 🏗 Project Architecture
+# 📦 Project Structure
 
-```text
-User
-   │
-   ▼
-Next.js Frontend
-   │
-   ▼
-FastAPI Backend
-   │
-   ├──────── Authentication (JWT)
-   ├──────── User Profile
-   ├──────── Recommendation Engine
-   ├──────── Eligibility Checker
-   ├──────── Semantic Search (FAISS)
-   └──────── Groq LLM (RAG)
-                 │
-                 ▼
-          Government Scheme Dataset
 ```
-
----
-
-## 📁 Project Structure
-
-```text
 Government_Scheme_Chatbot/
 
 │
@@ -86,11 +125,13 @@ Government_Scheme_Chatbot/
 │   ├── main.py
 │   ├── requirements.txt
 │   ├── tests/
+│   ├── .env
 │   └── .env.example
 │
 ├── frontend/
 │   ├── app/
 │   ├── components/
+│   ├── public/
 │   └── next.config.ts
 │
 ├── dataset/
@@ -98,16 +139,26 @@ Government_Scheme_Chatbot/
 │
 ├── model/
 │   ├── scheme_index.faiss
-│   └── scheme_embeddings.npy
+│   ├── scheme_embeddings.npy
+│   └── encoder.pkl
 │
 └── README.md
 ```
 
 ---
 
-# ⚙️ Installation
+# 🚀 Getting Started
 
-## 1. Clone Repository
+## Prerequisites
+
+- Python 3.10+
+- Node.js 18+
+- npm
+- Groq API Key
+
+---
+
+# 1. Clone Repository
 
 ```bash
 git clone https://github.com/yourusername/Government_Scheme_Chatbot.git
@@ -117,28 +168,45 @@ cd Government_Scheme_Chatbot
 
 ---
 
-## 2. Backend Setup
+# 2. Backend Setup
+
+Create virtual environment
 
 ```bash
 python -m venv venv
+```
 
-# Windows
+Activate
+
+### Windows
+
+```bash
 venv\Scripts\activate
+```
 
+Install dependencies
+
+```bash
 pip install -r backend/requirements.txt
 ```
 
-Create `.env`
+Copy environment file
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Example
 
 ```env
 JWT_SECRET=your_secret_key
 
-GROQ_API_KEY=your_api_key
+GROQ_API_KEY=your_groq_api_key
 
 GROQ_MODEL=llama-3.3-70b-versatile
 ```
 
-Run Backend
+Run backend
 
 ```bash
 uvicorn backend.main:app --reload
@@ -146,7 +214,7 @@ uvicorn backend.main:app --reload
 
 ---
 
-## 3. Frontend Setup
+# 3. Frontend Setup
 
 ```bash
 cd frontend
@@ -156,51 +224,27 @@ npm install
 npm run dev
 ```
 
-Application runs at
+---
+
+# Application URLs
+
+Frontend
 
 ```
 http://localhost:3000
 ```
 
----
+Backend
 
-# 💬 Chat Features
-
-### ✔ Semantic Search
-
-Searches the FAISS vector database for the most relevant schemes.
-
-### ✔ AI Chat
-
-Uses Groq LLM with Retrieval-Augmented Generation.
-
-### ✔ Web Search Fallback
-
-If no matching scheme exists, the chatbot automatically searches official `.gov.in` websites.
-
-### ✔ Section Specific Answers
-
-Supports questions like:
-
-- Eligibility
-- Benefits
-- Documents Required
-- Application Process
+```
+http://localhost:8000
+```
 
 ---
 
-# 🌍 Supported Languages
+# 📚 API Endpoints
 
-| Language | Supported |
-|-----------|-----------|
-| English | ✅ |
-| Hindi | ✅ |
-| Telugu | ✅ |
-| Tamil | ✅ |
-
----
-
-# 🔑 API Endpoints
+## Authentication
 
 | Method | Endpoint |
 |---------|----------|
@@ -208,20 +252,80 @@ Supports questions like:
 | POST | /auth/login |
 | GET | /auth/me |
 | PUT | /auth/profile |
+
+---
+
+## Government Schemes
+
+| Method | Endpoint |
+|---------|----------|
 | POST | /api/search |
 | POST | /api/chat |
 | POST | /api/chat/stream |
 | POST | /api/find-eligible |
 | GET | /api/recommendations |
+| GET | /api/categories |
+
+---
+
+# 🧠 How It Works
+
+```
+                  User
+                    │
+                    ▼
+          Next.js Frontend
+                    │
+                    ▼
+             FastAPI Backend
+                    │
+        ┌───────────┴────────────┐
+        │                        │
+        ▼                        ▼
+ User Authentication      User Profile
+        │                        │
+        └───────────┬────────────┘
+                    ▼
+         Recommendation Engine
+                    │
+                    ▼
+        FAISS Semantic Search
+                    │
+                    ▼
+      Government Scheme Dataset
+                    │
+                    ▼
+             Groq LLM (RAG)
+                    │
+                    ▼
+          AI Generated Response
+```
+
+---
+
+# 🌍 Supported Languages
+
+| Language | Support |
+|----------|---------|
+| English | ✅ |
+| Hindi | ✅ |
+| Telugu | ✅ |
+| Tamil | ✅ |
 
 ---
 
 # 🧪 Testing
 
-Run all backend tests
+Run all tests
 
 ```bash
 pytest backend/tests -v
+```
+
+Generate coverage
+
+```bash
+pytest --cov=backend
 ```
 
 ---
@@ -232,13 +336,19 @@ pytest backend/tests -v
 
 (Add Screenshot)
 
+---
+
 ## Dashboard
 
 (Add Screenshot)
 
-## Chat Assistant
+---
+
+## AI Chatbot
 
 (Add Screenshot)
+
+---
 
 ## Recommendations
 
@@ -246,14 +356,56 @@ pytest backend/tests -v
 
 ---
 
-# 🔮 Future Improvements
+## Eligibility Checker
 
-- Voice Assistant
-- OCR for Government Documents
-- Scheme Comparison
-- Mobile Application
-- Regional Language Expansion
-- Admin Dashboard
+(Add Screenshot)
+
+---
+
+# 🔮 Future Enhancements
+
+- Voice-based chatbot
+- OCR for government documents
+- Mobile application
+- AI-powered scheme comparison
+- Personalized notifications
+- Regional language expansion
+- Admin dashboard
+- User feedback and ratings
+
+---
+
+# 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository
+
+2. Create a new branch
+
+```
+git checkout -b feature-name
+```
+
+3. Commit changes
+
+```
+git commit -m "Added new feature"
+```
+
+4. Push
+
+```
+git push origin feature-name
+```
+
+5. Create Pull Request
+
+---
+
+# 📄 License
+
+This project is licensed under the **MIT License**.
 
 ---
 
@@ -261,18 +413,10 @@ pytest backend/tests -v
 
 **Mohamed Dadapeer**
 
-GitHub: https://github.com/yourusername
+GitHub: https://github.com/MohamedDadapeer5/Government_Scheme_ChatBot
 
-LinkedIn: https://linkedin.com/in/yourprofile
-
----
-
-# ⭐ Support
-
-If you found this project helpful, consider giving it a ⭐ on GitHub.
+LinkedIn: https://www.linkedin.com/in/mohamed-dadapeer-637750343/
 
 ---
 
-# 📄 License
-
-MIT License
+⭐ If you like this project, don't forget to **Star** the repository.
